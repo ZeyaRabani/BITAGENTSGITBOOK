@@ -1,0 +1,26 @@
+---
+title: Quick Start Guide
+---
+Before starting, you will need a supported Solana wallet, SOL for purchases and transaction fees, the correct token mint address, and a small amount for your first test.
+
+1. Connect your wallet using the app button.
+2. Deposit the amount of SOL you want the agent to use.
+3. Describe the plan in the chat box.
+4. Review token, amount, frequency, total budget, and number of purchases.
+5. Confirm the plan.
+6. Monitor progress in the active-plan interface.
+7. Withdraw unused funds and purchased tokens when finished.
+
+## Recommended prompt format
+
+<div className="rounded-lg border bg-fd-card px-4 font-mono text-sm">
+Buy [amount] SOL worth of [token or mint address] every [interval] until I have spent [total budget].
+</div>
+
+### Example:
+
+<div className="rounded-lg border bg-fd-card px-4 font-mono text-sm">
+Buy 0.001 SOL worth of CapIX every minute until I have spent 0.12 SOL.
+</div>
+
+For the most reliable result, include the full token mint address rather than only the ticker. Several projects can share the same ticker.

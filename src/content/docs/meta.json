@@ -1,0 +1,25 @@
+{
+    "title": "BITAGENTS",
+    "root": true,
+    "pages": [
+        "---WELCOME---",
+        "index",
+        "why-bitagents",
+        "---THE DCA AGENT---",
+        "the-dca-agent/the-dca-agent",
+        "the-dca-agent/how-it-works",
+        "the-dca-agent/agent-wallet-user-funds",
+        "---GET STARTED---",
+        "get-started/quick-start-guide",
+        "get-started/managing-plans-troubleshooting",
+        "---TECHNOLOGY & SAFETY---",
+        "technology-safety/ai-compute-integrations",
+        "technology-safety/security-risks-limitations",
+        "---TOKEN & FUTURE---",
+        "token-future/bitagents-token",
+        "token-future/roadmap",
+        "---COMMUNITY---",
+        "community/faq",
+        "community/official-links"
+    ]
+}

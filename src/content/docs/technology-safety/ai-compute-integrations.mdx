@@ -1,0 +1,28 @@
+---
+title: AI, Compute & Integrations
+---
+
+The AI model does not independently select investments. Its first role is to translate a natural-language request into a structured automation plan. Application logic then validates the plan before presenting it for confirmation.
+
+## Current inference architecture
+
+BITAGENTS currently uses hosted inference through OpenRouter as part of its model-routing stack. OpenRouter can remain available as a fallback while external compute is tested.
+
+## CapIX compute integration
+
+BITAGENTS is integrating external compute supplied through CapIX. The intended process is: CapIX provisions a server or compute pod, the team receives secure SSH access, dependencies and open-weight models are deployed, the model is exposed through an API endpoint, and BITAGENTS routes agent requests to that endpoint. This should be labelled integration in progress until requests are demonstrably running on the CapIX endpoint.
+
+| Component                    | Current status          |
+| ---------------------------- | ----------------------- |
+| Natural-language DCA parsing | Beta                    |
+| DCA execution                | Beta                    |
+| Solana transactions          | Live in beta            |
+| Jupiter routing              | Active                  |
+| OpenRouter inference         | Current / fallback      |
+| CapIX compute endpoint       | Integration in progress |
+| Third-party agents           | Planned                 |
+| Open compute marketplace     | Planned                 |
+
+## Technical note
+
+The DCA Agent is lightweight compared with future agents. Later agents such as token research, market research, or multi-agent workflows may require more compute, more data sources, and stricter uptime requirements.

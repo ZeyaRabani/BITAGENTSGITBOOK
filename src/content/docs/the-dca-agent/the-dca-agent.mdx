@@ -1,0 +1,37 @@
+---
+title: The DCA Agent
+---
+
+Dollar-cost averaging, or DCA, means dividing a purchase into multiple smaller purchases made over time. Instead of buying 1 SOL of a token at once, a user could instruct the agent to make 100 purchases of 0.01 SOL over a chosen schedule.
+
+Example:
+
+<div className="rounded-lg border bg-fd-card px-4 font-mono text-sm">
+Buy BITAGENTS every 10 minutes with 0.01 SOL using 1 SOL in total.
+</div>
+
+| Plan setting        | Example value       |
+| ------------------- | ------------------- |
+| Token               | BITAGENTS           |
+| Amount per purchase | 0.01 SOL            |
+| Frequency           | Every 10 minutes    |
+| Total budget        | 1 SOL               |
+| Number of purchases | 100                 |
+| Estimated duration  | 16 hours 40 minutes |
+
+## Current beta capabilities
+
+- Accepts natural-language instructions
+- Creates an agent-controlled DCA plan
+- Executes recurring purchases using available Solana routes
+- Can continue operating after the browser is closed
+- Records completed transactions
+- Supports withdrawal of unused funds and purchased tokens
+
+## Important limitations
+
+- Not every token has sufficient liquidity or a valid trading route.
+- Transactions may not occur at the exact second requested.
+- Jupiter and other routing APIs can be slow or unavailable.
+- Slippage and transaction fees affect final amounts.
+- DCA does not guarantee profit

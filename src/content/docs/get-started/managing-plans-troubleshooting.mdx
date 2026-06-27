@@ -1,0 +1,22 @@
+---
+title: Managing Plans & Troubleshooting
+---
+
+An active plan should display plan status, token being purchased, amount per purchase, frequency, total budget, purchases completed, next execution time, transaction history, and available balance.
+
+## Ending or changing a plan
+
+- Allow the plan to complete.
+- Cancel future purchases if the feature is available.
+- Withdraw unused funds.
+- Withdraw purchased tokens.
+
+## Common issues
+
+| Issue                            | Likely cause / fix                                                                                                             |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| The agent cannot find the token  | Use the full Solana mint address instead of only the ticker.                                                                   |
+| The plan was not created         | Include the token, amount per purchase, interval, and either the total budget or the number of purchases.                      |
+| Scheduled transaction is delayed | Execution times are targets, not guarantees. RPC latency, Jupiter routing, liquidity, and network conditions can cause delays. |
+| Transaction failed               | Possible causes include insufficient balance, no available route, excessive slippage, an invalid token, or a routing failure.  |
+| Displayed balance looks outdated | Refresh the activity panel and verify the balance using a Solana explorer.                                                     |
