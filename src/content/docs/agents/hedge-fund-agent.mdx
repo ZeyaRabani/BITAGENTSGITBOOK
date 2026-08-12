@@ -3,15 +3,15 @@ title: Hedge Fund Agent
 ---
 import { Callout } from 'fumadocs-ui/components/callout';
 
-Most people either pick tokens themselves with no real framework, or pay a fund 2% of their money every year plus 20% of whatever it makes — win or lose on the first fee, lose either way on the second. The Hedge Fund Agent runs a real multi-analyst research process against a strategy you define, at half that cost, on paper first.
+Most people either pick tokens themselves with no real framework, or pay a fund 2% of their money every year plus 20% of whatever it makes: win or lose on the first fee, lose either way on the second. The Hedge Fund Agent runs a real multi-analyst research process against a strategy you define, at half that cost, on paper first.
 
 <Callout>
-**Paper trading only.** The Hedge Fund Agent tracks simulated positions and P&L — it does not place real trades. This is a research and strategy-testing tool, not live fund management.
+**Paper trading only.** The Hedge Fund Agent tracks simulated positions and P&L. It does not place real trades. This is a research and strategy-testing tool, not live fund management.
 </Callout>
 
 ## What it does
 
-- Builds a strategy from your instruction — pick your own tickers, or let it choose based on a time horizon
+- Builds a strategy from your instruction: pick your own tickers, or let it choose based on a time horizon
 - Runs every candidate through 18 named analysts before forming a view
 - Tracks simulated positions, take-profit and stop-loss, and re-checks them automatically
 - Backtests any strategy against SPY as a benchmark, with Sharpe ratio, Sortino ratio, and max drawdown
@@ -19,7 +19,7 @@ Most people either pick tokens themselves with no real framework, or pay a fund 
 
 ## The 18 analysts
 
-Every asset gets scored by three groups of analysts before the agent forms a combined view. Each analyst votes bullish, bearish, or neutral with a confidence score — the synthesis is a confidence-weighted blend, not a vote of one.
+Every asset gets scored by three groups of analysts before the agent forms a combined view. Each analyst votes bullish, bearish, or neutral with a confidence score, and the synthesis is a confidence-weighted blend, not a vote of one.
 
 | Group | Count | What they look at |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ Every asset gets scored by three groups of analysts before the agent forms a com
 | Value | 6 | Buffett, Graham, Munger, Pabrai, Fisher, and Damodaran-style value screens |
 | Macro | 7 | Druckenmiller, Burry, Wood, Lynch, Ackman, and Taleb-style macro reads, plus news sentiment |
 
-None of this runs through a language model. It's deterministic — the same inputs always produce the same signal. The LLM only writes the plain-language summary of what the analysts already decided.
+None of this runs through a language model. It's deterministic: the same inputs always produce the same signal. The LLM only writes the plain-language summary of what the analysts already decided.
 
 ## Try it
 
@@ -50,11 +50,11 @@ None of this runs through a language model. It's deterministic — the same inpu
 | Traditional hedge fund | 2% annual | 20% of profit |
 | Hedge Fund Agent | 1% annual | 10% of profit, above your high-water mark |
 
-The performance fee only applies to new profit above your previous high point — a strategy that loses money one period and recovers it the next doesn't pay twice.
+The performance fee only applies to new profit above your previous high point. A strategy that loses money one period and recovers it the next doesn't pay twice.
 
 ## Limitations
 
-- Paper trading only — no real order is ever placed, so results don't include real slippage or execution risk
+- Paper trading only: no real order is ever placed, so results don't include real slippage or execution risk
 - A backtest describes the past, not a guarantee of what the strategy does next
 - The horizon-based picker is a starting point for research, not a recommendation to buy
 - Not financial advice

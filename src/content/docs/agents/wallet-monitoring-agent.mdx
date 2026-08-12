@@ -3,12 +3,12 @@ title: Wallet Monitoring Agent
 ---
 import { Callout } from 'fumadocs-ui/components/callout';
 
-After a few weeks of buying into different tokens, most people lose track of what they actually hold and whether any of it needs attention. The Wallet Monitoring Agent gives you that picture on request — holdings, recent activity, and plain-language observations about your own portfolio.
+After a few weeks of buying into different tokens, most people lose track of what they actually hold and whether any of it needs attention. The Wallet Monitoring Agent gives you that picture on request: holdings, recent activity, and plain-language observations about your own portfolio.
 
 ## What it does
 
 - Full snapshot of your connected wallet: SOL balance, every SPL token held, recent activity
-- Portfolio-aware observations — concentration, idle SOL, low-gas warnings
+- Portfolio-aware observations: concentration, idle SOL, low-gas warnings
 - Cross-references any specific holding against live market data
 
 ## Try it
@@ -17,17 +17,17 @@ After a few weeks of buying into different tokens, most people lose track of wha
 → A full holdings snapshot, pulled directly from on-chain data.
 
 **2.** *"Any suggestions?"*
-→ Plain-language observations based on what's actually in your wallet — for example, flagging when your SOL balance is too low to cover upcoming transaction fees.
+→ Plain-language observations based on what's actually in your wallet, for example flagging when your SOL balance is too low to cover upcoming transaction fees.
 
 **3.** *"What about my [token] position specifically?"*
 → Your holding cross-referenced against live market data for that token.
 
 <Callout>
-Suggestions are informational only, not financial advice. This agent never executes a trade on your behalf — for that, use the DCA Agent or Jupiter directly.
+Suggestions are informational only, not financial advice. This agent never executes a trade on your behalf. For that, use the DCA Agent or Jupiter directly.
 </Callout>
 
 ## Limitations
 
-- Wallet data can be briefly cached — if something looks off right after a transaction, give it a moment and re-check
+- Wallet data can be briefly cached. If something looks off right after a transaction, give it a moment and re-check
 - Suggestions are simple, rule-based observations, not personalized investment advice
-- Only sees what's on-chain in the connected wallet — it has no visibility into holdings elsewhere
+- Only sees what's on-chain in the connected wallet, with no visibility into holdings elsewhere
