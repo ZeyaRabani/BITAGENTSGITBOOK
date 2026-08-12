@@ -3,35 +3,33 @@ title: Welcome to BITAGENTS
 ---
 import { Callout } from 'fumadocs-ui/components/callout';
 
-**BITAGENTS is building natural-language crypto automation on Solana.**
+**BITAGENTS is building natural-language crypto automation on Solana — describe what you want, an agent does it.**
 
-Instead of configuring bots, writing scripts, or navigating complicated DeFi interfaces, users tell an agent
-what they want to do. The first live product is the BITAGENTS DCA Agent.
+Instead of configuring bots, writing scripts, or navigating complicated DeFi interfaces, you tell an agent what you want in plain language. It interprets the request, builds a plan, and — where funds are involved — always asks you to confirm before anything executes.
 
-Example:
-
-<div className="rounded-lg border bg-fd-card px-4 font-mono text-sm">
-Buy <span className="text-green-500">0.001 SOL</span> of this token every minute until I have spent <span className="text-green-500">0.1 SOL</span>.
+<div className="rounded-lg border bg-fd-card px-4 py-3 font-mono text-sm">
+Buy 0.001 SOL of this token every minute until I've spent 0.1 SOL.
 </div>
 
-The agent interprets the instruction, creates a plan, asks the user to confirm it, and executes the recurring
-purchases through an agent wallet and Solana transactions.
+## Eight agents, live today
 
-## The first product: DCA Agent
+| Agent | What it's for |
+| --- | --- |
+| **[DCA Agent](/agents/dca-agent)** | Recurring buys, spread over time, in plain language |
+| **[Volume Agent](/agents/volume-agent)** | Real on-chain volume for a token you already launched |
+| **[Whale Tracking Agent](/agents/whale-tracking-agent)** | Watch any wallet, research copy-trade ideas |
+| **[Hedge Fund Agent](/agents/hedge-fund-agent)** | 18-analyst strategy research and backtesting, paper trading only |
+| **[Token Research Agent](/agents/token-research-agent)** | A full research brief on any token, in one message |
+| **[Due Diligence Agent](/agents/due-diligence-agent)** | A rules-based safety check before you buy, not after |
+| **[EasyA Analysis Agent](/agents/easya-analysis-agent)** | Free research on any EasyA Kickstart token, optional trading |
+| **[Wallet Monitoring Agent](/agents/wallet-monitoring-agent)** | See what you actually hold, and what needs attention |
 
-- Choose the token to buy
-- Set amount per purchase
-- Set frequency and total budget
-- Confirm the plan before execution
-- Track completed transactions and withdraw unused funds
+Every agent needs a connected, signed-in wallet to chat at all. Four of them stop there — Whale Tracking, Token Research, Due Diligence, and EasyA Analysis never ask you to deposit anything. The other four need a deposit too, because they act on funds.
 
-## The longer-term vision
+## The bigger plan
 
-- Wallet monitoring
-- Token research
-- Market research
-- Treasury automation
-- On-chain workflows
-- Agent-to-agent coordination
+BITAGENTS' longer-term goal is to do for **AI agents** what EasyA Kickstart did for tokens: describe the agent you want, no code, no API keys, and it launches — governed by the [Covenant](https://covenant.foundation) framework, deployed on CapEx compute. See the [roadmap](/token-future/roadmap) for where that stands.
 
-<Callout> **Beta notice:** BITAGENTS is actively being developed and tested. Mainnet automation can involve real funds. Start with a small amount and read the risk section before creating a plan. </Callout>
+<Callout>
+**Beta notice:** BITAGENTS is actively being developed and tested. Mainnet automation involves real funds. Start small, and read the safety section for whichever agent you're using before committing real money.
+</Callout>

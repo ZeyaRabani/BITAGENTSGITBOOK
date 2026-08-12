@@ -1,0 +1,72 @@
+---
+title: DCA Agent
+---
+import { Callout } from 'fumadocs-ui/components/callout';
+
+Dollar-cost averaging (DCA) means splitting one big purchase into many smaller ones over time, instead of buying all at once. The DCA Agent turns a plain-language instruction into a scheduled, self-executing plan.
+
+<div className="rounded-lg border bg-fd-card px-4 py-3 font-mono text-sm">
+Buy 0.01 SOL of BITAGENTS every 10 minutes until I've spent 1 SOL.
+</div>
+
+| Plan setting | Example value |
+| --- | --- |
+| Token | BITAGENTS |
+| Amount per purchase | 0.01 SOL |
+| Frequency | Every 10 minutes |
+| Total budget | 1 SOL |
+| Number of purchases | 100 |
+| Estimated duration | ~16 hours 40 minutes |
+
+## What it does
+
+- Turns a natural-language instruction into a structured plan you confirm before anything runs
+- Executes recurring purchases through an agent wallet on real Solana transactions
+- Keeps running after you close the browser
+- Records every completed transaction with a verifiable signature
+- Supports withdrawing unused funds and purchased tokens at any time
+
+## How it works
+
+1. Connect a supported Solana wallet
+2. Deposit the SOL you want the agent to use
+3. Describe the plan in plain language
+4. Review the interpreted plan — token, amount, frequency, total budget, number of purchases
+5. Confirm it
+6. The agent wallet executes scheduled purchases and records each one
+7. Monitor progress any time, or withdraw unused funds and purchased tokens
+
+<div className="rounded-lg border bg-fd-card p-4 font-mono text-sm flex flex-col gap-2">
+  <span>Natural-language prompt</span>
+  <span>↓</span>
+  <span>AI interprets the request into a structured plan</span>
+  <span>↓</span>
+  <span>Deterministic validation — token, balance, amount, frequency, budget</span>
+  <span>↓</span>
+  <span>Execution scheduler</span>
+  <span>↓</span>
+  <span>Jupiter routing → Solana transaction</span>
+</div>
+
+This split matters: the language model only interprets what you asked for. Validated application logic — not the model — decides whether a transaction is actually allowed to happen.
+
+## What it actually costs
+
+| Cost | Rate |
+| --- | --- |
+| Platform fee | 0.5% per successful buy, charged in the token you're spending |
+| Network fee + slippage | Set by Solana and your route's own liquidity, not BITAGENTS |
+
+The platform fee is the only amount BITAGENTS takes. It's deducted automatically from each purchase — there's nothing separate to pay.
+
+## Limitations
+
+- Not every token has enough liquidity or a valid trading route
+- Transactions won't land at the exact second requested
+- Routing APIs can be slow or briefly unavailable
+- Slippage and network fees affect the final amount received
+- DCA does not guarantee profit — it's a purchase strategy, not a prediction
+
+<Callout>
+**Beta notice:** mainnet automation involves real funds. Start with a small amount.
+</Callout>

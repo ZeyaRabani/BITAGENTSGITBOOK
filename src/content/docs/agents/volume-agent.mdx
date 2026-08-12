@@ -1,0 +1,42 @@
+---
+title: Volume Agent
+---
+import { Callout } from 'fumadocs-ui/components/callout';
+
+For a token that's already launched, low visible trading activity is one of the biggest barriers to getting noticed. The Volume Agent generates real, on-chain buy-and-sell activity for your own token, funded by SOL you deposit — visible on Dexscreener and EasyA Kickstart's own stats.
+
+## What it does
+
+- Buys and sells your token in scheduled cycles using your deposited SOL
+- Reuses your token's existing on-chain liquidity, or creates a Meteora pool for it if none exists yet — no manual pool setup either way
+- Runs entirely on real transactions, independently verifiable on Solana Explorer
+- Auto-pauses if funds run low, instead of silently failing or overspending
+- Refunds unused SOL and tokens back to your wallet on request
+
+## How it works
+
+1. Connect your wallet and deposit SOL (and the token you want to generate volume for)
+2. Pick a size — a small test run, a steady multi-hour run, or a full day
+3. The agent buys, then sells, on a timer — each leg is a real Solana transaction
+4. Watch it under **Volume campaigns** — status, cycles completed, and every transaction signature
+5. Withdraw whatever's left back to your wallet whenever you want
+
+## What it actually costs
+
+| Cost | Rate |
+| --- | --- |
+| Platform fee | 0.25% per leg (charged on both the buy and the sell) |
+| Pool creation (only if your token has no usable Meteora pool yet) | ~0.027 SOL, one time |
+| Trading fee + price impact | Set by your token's own liquidity pool, not BITAGENTS |
+
+The platform fee and, where needed, the pool-creation cost are the only amounts BITAGENTS takes. Everything else — the pool's own trading fee and price impact from trade size relative to liquidity depth — is normal on-chain cost, the same as any swap. In testing, a full 20-cycle campaign retained **~98% of the deposited SOL** after all of the above.
+
+<Callout>
+Every cycle's buy and sell signature is independently checkable on Solana Explorer — this isn't reported from an internal dashboard you have to trust.
+</Callout>
+
+## Limitations
+
+- If a Meteora pool has to be created for your token, that's a one-time upfront cost before any cycles run
+- Price impact scales with how thin your token's liquidity actually is — deeper liquidity means less cost per cycle
+- Generates trading activity, not organic demand — it makes a token visible; it doesn't replace real buyers

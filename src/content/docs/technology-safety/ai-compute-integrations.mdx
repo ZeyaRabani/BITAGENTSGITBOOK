@@ -2,27 +2,26 @@
 title: AI, Compute & Integrations
 ---
 
-The AI model does not independently select investments. Its first role is to translate a natural-language request into a structured automation plan. Application logic then validates the plan before presenting it for confirmation.
+The AI model never independently decides to move funds. Its job is to turn a natural-language request into a structured plan or tool call — deterministic application logic then validates that plan (balance, token, limits) before anything executes, and every fund-moving action still needs your explicit confirmation.
 
-## Current inference architecture
+## Inference architecture
 
-BITAGENTS currently uses hosted inference through OpenRouter as part of its model-routing stack. OpenRouter can remain available as a fallback while external compute is tested.
+| Layer | Role |
+| --- | --- |
+| **CapIX** | Primary inference route, currently serving `meta-llama/llama-3.1-8b-instruct` through DeepInfra |
+| **Self-hosted Ollama** | Secondary route, used if CapIX isn't configured |
+| **OpenRouter** | Legacy fallback, kept available if neither of the above is set up |
 
-## CapIX compute integration
+Every agent — DCA, Volume, Whale Tracking, Hedge Fund, Token Research, Due Diligence, EasyA Analysis, and Wallet Monitoring — shares this same inference layer and the same request/response format, so a change here applies platform-wide rather than agent-by-agent.
 
-BITAGENTS is integrating external compute supplied through CapIX. The intended process is: CapIX provisions a server or compute pod, the team receives secure SSH access, dependencies and open-weight models are deployed, the model is exposed through an API endpoint, and BITAGENTS routes agent requests to that endpoint. This should be labelled integration in progress until requests are demonstrably running on the CapIX endpoint.
+## Research agents: tool-calling, not free text
 
-| Component                    | Current status          |
-| ---------------------------- | ----------------------- |
-| Natural-language DCA parsing | Beta                    |
-| DCA execution                | Beta                    |
-| Solana transactions          | Live in beta            |
-| Jupiter routing              | Active                  |
-| OpenRouter inference         | Current / fallback      |
-| CapIX compute endpoint       | Integration in progress |
-| Third-party agents           | Planned                 |
-| Open compute marketplace     | Planned                 |
+The research and monitoring agents (Whale Tracking, Token Research, Due Diligence, Wallet Monitoring, Hedge Fund, EasyA Analysis) don't let the model answer from memory. Each one runs a tool-calling loop: the model requests specific on-chain lookups or calculations, application code executes them against real data, and the model's final reply is built from those results — never invented. If a number isn't available from a tool, the agent reports it as missing rather than guessing.
+
+## CapIX compute partnership
+
+CapIX (capex.network) is BITAGENTS' compute partner, supplying the inference backing the primary route above. BITAGENTS is CapIX's first commercial client.
 
 ## Technical note
 
-The DCA Agent is lightweight compared with future agents. Later agents such as token research, market research, or multi-agent workflows may require more compute, more data sources, and stricter uptime requirements.
+Compute needs scale with the agent. A DCA plan is a light, periodic job. The Hedge Fund Agent's 18-analyst synthesis and the research agents' multi-step tool calls run heavier, more frequent inference — architecture and cost here are agent-specific, not one-size-fits-all.

@@ -1,0 +1,50 @@
+---
+title: EasyA Analysis Agent
+---
+import { Callout } from 'fumadocs-ui/components/callout';
+
+Every token launched through EasyA Kickstart shows up here, searchable and analyzed for free — overview, live metrics, holder health, and a plain answer to "is this worth a look," without opening a separate screener tool.
+
+<Callout>
+**Analysis is free.** Wallet sign-in is required, but there's no deposit and no fee just to research a token.
+</Callout>
+
+## What it does
+
+- Full overview, live metrics, and a health score for any token on **EASY Screener**
+- Answers direct questions: risks, recent performance, what improved or got worse
+- Keeps a watchlist and compares tokens side by side
+- Optionally places real buy orders on Jupiter, if you choose to trade through it
+
+## Try it
+
+**1.** *"Give me an overview of [token]"*
+→ What it is, live metrics, and a health score, pulled from EASY Screener.
+
+**2.** *"Why is its health score low?"*
+→ A plain-language breakdown of exactly which signal is dragging it down.
+
+**3.** *"Add it to my watchlist and compare it to [another token]"*
+→ Saved for later, with a side-by-side comparison against the token you named.
+
+## Trading (optional)
+
+Research doesn't require a deposit. If you decide to buy, this agent can place the order for you through Jupiter:
+
+| Order type | What it does |
+| --- | --- |
+| Market buy | Executes immediately, once |
+| Limit buy | Fills once, when your price or market-cap target is hit |
+| Threshold buy | Repeats every time your condition is met, until you cancel or a stop condition ends it |
+
+Deposit SOL to the agent's trading wallet first. Every order — market, limit, or threshold — is confirmed with you before it executes, with a **0.1% platform fee** on each successful buy shown up front.
+
+## Limitations
+
+- Only covers tokens indexed on EASY Screener — if it's not launched through EasyA Kickstart, it likely won't have data yet
+- A missing number means the data isn't available upstream, not that the value is zero
+- Threshold and limit orders depend on price data staying current between checks — there's a check interval, not constant real-time monitoring
+
+<Callout>
+Not financial advice. DYOR.
+</Callout>

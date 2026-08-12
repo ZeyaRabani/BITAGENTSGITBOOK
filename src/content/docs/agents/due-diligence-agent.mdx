@@ -1,0 +1,36 @@
+---
+title: Due Diligence Agent
+---
+import { Callout } from 'fumadocs-ui/components/callout';
+
+By the time a community collectively figures out a token is bad, the money is usually already gone. The Due Diligence Agent runs the checks that actually matter — before you buy, not after.
+
+Wallet sign-in is required to chat with this agent, but there's no deposit — you're never asked to fund anything to use it.
+
+## What it does
+
+- Checks mint and freeze authority directly on-chain — can supply still be inflated, can accounts still be frozen?
+- Flags liquidity depth and holder concentration
+- Produces a composite score and a letter grade (A–D), with full reasoning — never a bare "yes it's safe"
+- Never approves a token as safe outright — always graded, always conditional
+
+## Try it
+
+**1.** *"Run due diligence on [token] before I buy"*
+→ Mint authority, freeze authority, liquidity, and holder concentration, checked live against Solana — with a grade and the reasoning behind it.
+
+**2.** *"Why is it graded C?"*
+→ A plain-language breakdown of exactly which signal pulled the score down.
+
+**3.** *"Compare this against [a token I already hold]"*
+→ Side-by-side risk comparison between a token you're considering and one you already own.
+
+<Callout>
+This is not a formal audit. It's a fast, consistent, rules-based first check — the same inputs always produce the same answer, unlike relying on whoever's loudest in a group chat that day. For large positions, pair it with professional review.
+</Callout>
+
+## Limitations
+
+- Doesn't check treasury or vesting lock status — a token can look clean on mint, freeze, liquidity, and holder checks and still have an unlocked treasury
+- On-chain checks are always live; market-data checks depend on an external data source being reachable
+- A high grade is not a guarantee — always size positions with that in mind
